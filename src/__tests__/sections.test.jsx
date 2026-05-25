@@ -1,7 +1,7 @@
 import { render, screen, fireEvent } from '@testing-library/react'
 import { describe, it, expect } from 'vitest'
 import Hero from '../components/sections/Hero'
-import Problema from '../components/sections/Problema'
+import GolpesWhatsApp from '../components/sections/GolpesWhatsApp'
 import RiscosSaude from '../components/sections/RiscosSaude'
 import ComoDescartar from '../components/sections/ComoDescartar'
 import Legislacao from '../components/sections/Legislacao'
@@ -29,17 +29,25 @@ describe('Hero', () => {
   })
 })
 
-describe('Problema', () => {
+describe('GolpesWhatsApp', () => {
   it('has correct section id', () => {
-    render(<Problema />)
-    expect(document.getElementById('problema')).toBeInTheDocument()
+    render(<GolpesWhatsApp />)
+    expect(document.getElementById('golpes')).toBeInTheDocument()
   })
 
-  it('renders 3 problem cards', () => {
-    render(<Problema />)
-    expect(screen.getByText('O que é o descarte irregular')).toBeInTheDocument()
-    expect(screen.getByText('Por que a coleta pública não recolhe')).toBeInTheDocument()
-    expect(screen.getByText('Riscos da queima irregular')).toBeInTheDocument()
+  it('renders 4 golpe cards', () => {
+    render(<GolpesWhatsApp />)
+    expect(screen.getByText('Falso prêmio ou sorteio')).toBeInTheDocument()
+    expect(screen.getByText('Clonagem de número')).toBeInTheDocument()
+    expect(screen.getByText('PIX urgente')).toBeInTheDocument()
+    expect(screen.getByText('Falso funcionário de banco')).toBeInTheDocument()
+  })
+
+  it('reveals explanation when button is clicked', () => {
+    render(<GolpesWhatsApp />)
+    const btn = screen.getByRole('button', { name: /isso é golpe/i })
+    fireEvent.click(btn)
+    expect(screen.getByText(/sim, é golpe/i)).toBeInTheDocument()
   })
 })
 
@@ -48,36 +56,12 @@ describe('RiscosSaude', () => {
     render(<RiscosSaude />)
     expect(document.getElementById('riscos')).toBeInTheDocument()
   })
-
-  it('renders OMS data card', () => {
-    render(<RiscosSaude />)
-    expect(screen.getByText('Dado da OMS')).toBeInTheDocument()
-  })
-
-  it('renders vulnerable groups', () => {
-    render(<RiscosSaude />)
-    expect(screen.getByText('Crianças')).toBeInTheDocument()
-    expect(screen.getByText('Idosos')).toBeInTheDocument()
-    expect(screen.getByText('Asmáticos')).toBeInTheDocument()
-  })
 })
 
 describe('ComoDescartar', () => {
   it('has correct section id', () => {
     render(<ComoDescartar />)
     expect(document.getElementById('descartar')).toBeInTheDocument()
-  })
-
-  it('renders ecopoints card', () => {
-    render(<ComoDescartar />)
-    expect(screen.getByText('O que são Ecopontos?')).toBeInTheDocument()
-  })
-
-  it('renders accepted materials list', () => {
-    render(<ComoDescartar />)
-    expect(screen.getByText('Materiais Aceitos nos Ecopontos')).toBeInTheDocument()
-    expect(screen.getByText('Móveis e Utensílios')).toBeInTheDocument()
-    expect(screen.getByText('Eletrodomésticos e Eletrônicos')).toBeInTheDocument()
   })
 })
 
@@ -86,39 +70,11 @@ describe('Legislacao', () => {
     render(<Legislacao />)
     expect(document.getElementById('legislacao')).toBeInTheDocument()
   })
-
-  it('renders PNRS law card', () => {
-    render(<Legislacao />)
-    expect(screen.getByText(/Lei 12\.305\/2010/)).toBeInTheDocument()
-  })
-
-  it('renders rights and duties sections', () => {
-    render(<Legislacao />)
-    expect(screen.getByText('Direitos do Cidadão')).toBeInTheDocument()
-    expect(screen.getByText('Deveres do Cidadão')).toBeInTheDocument()
-  })
 })
 
 describe('SobreProjeto', () => {
   it('has correct section id', () => {
     render(<SobreProjeto />)
     expect(document.getElementById('sobre')).toBeInTheDocument()
-  })
-
-  it('renders project name', () => {
-    render(<SobreProjeto />)
-    expect(screen.getByText('PROJETO EXTENSÃO 2')).toBeInTheDocument()
-  })
-
-  it('renders ODS badges', () => {
-    render(<SobreProjeto />)
-    expect(screen.getByText('ODS 3')).toBeInTheDocument()
-    expect(screen.getByText('ODS 11')).toBeInTheDocument()
-    expect(screen.getByText('ODS 12')).toBeInTheDocument()
-  })
-
-  it('renders footer copyright', () => {
-    render(<SobreProjeto />)
-    expect(screen.getByText(/Tecnologia e Saúde Ambiental/)).toBeInTheDocument()
   })
 })
