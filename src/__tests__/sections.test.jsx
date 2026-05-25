@@ -4,7 +4,7 @@ import Hero from '../components/sections/Hero'
 import GolpesWhatsApp from '../components/sections/GolpesWhatsApp'
 import FakeNews from '../components/sections/FakeNews'
 import ConteudoIA from '../components/sections/ConteudoIA'
-import Legislacao from '../components/sections/Legislacao'
+import SegurancaCelular from '../components/sections/SegurancaCelular'
 import SobreProjeto from '../components/sections/SobreProjeto'
 
 describe('Hero', () => {
@@ -86,10 +86,22 @@ describe('ConteudoIA', () => {
   })
 })
 
-describe('Legislacao', () => {
+describe('SegurancaCelular', () => {
   it('has correct section id', () => {
-    render(<Legislacao />)
-    expect(document.getElementById('legislacao')).toBeInTheDocument()
+    render(<SegurancaCelular />)
+    expect(document.getElementById('celular')).toBeInTheDocument()
+  })
+
+  it('renders 8 checklist items', () => {
+    render(<SegurancaCelular />)
+    expect(screen.getAllByRole('button').length).toBe(8)
+  })
+
+  it('shows congrats message when all items are checked', () => {
+    render(<SegurancaCelular />)
+    const items = screen.getAllByRole('button')
+    items.forEach(item => fireEvent.click(item))
+    expect(screen.getByText(/parabéns/i)).toBeInTheDocument()
   })
 })
 
