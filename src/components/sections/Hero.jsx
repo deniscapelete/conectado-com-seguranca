@@ -1,38 +1,36 @@
-
-import { Leaf, ChevronDown } from 'lucide-react'
+import { Shield, ChevronDown } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
 export default function Hero() {
-  const scrollToProblema = () => {
-    document.getElementById('problema')?.scrollIntoView({ behavior: 'smooth' })
+  const scrollToGolpes = () => {
+    document.getElementById('golpes')?.scrollIntoView({ behavior: 'smooth' })
   }
 
   return (
     <section
       id="inicio"
-      className="min-h-screen flex items-center justify-center bg-gradient-to-br from-green-900 via-green-800 to-blue-900 text-white px-4"
+      className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-900 via-blue-800 to-blue-700 text-white px-4"
     >
       <div className="max-w-3xl mx-auto text-center">
         <div className="flex justify-center mb-6">
-          <Leaf className="h-16 w-16 text-green-300" />
+          <Shield className="h-20 w-20 text-blue-300" />
         </div>
         <h1 className="text-4xl md:text-6xl font-bold mb-4">
-          Tecnologia e Saúde Ambiental
+          Conectado com Segurança
         </h1>
-        <p className="text-xl md:text-2xl text-green-200 mb-6">
-          Informação que transforma comunidades
+        <p className="text-xl md:text-2xl text-blue-200 mb-6">
+          Aprenda a se proteger na internet com dicas simples e práticas
         </p>
-        <p className="text-base md:text-lg text-green-100 mb-10 max-w-xl mx-auto">
-          O descarte irregular de resíduos volumosos é um problema crescente nas cidades brasileiras.
-          Móveis, eletrodomésticos e entulho jogados em vias públicas comprometem a saúde, o meio
-          ambiente e a qualidade de vida das comunidades.
+        <p className="text-lg text-blue-100 mb-10 max-w-xl mx-auto leading-relaxed">
+          Este site foi criado para ajudar você a usar o celular e a internet com mais segurança.
+          Aqui você encontra dicas fáceis de entender, sem precisar saber de tecnologia.
         </p>
         <Button
-          onClick={scrollToProblema}
+          onClick={scrollToGolpes}
           size="lg"
-          className="bg-green-500 hover:bg-green-400 text-white font-semibold px-8"
+          className="bg-blue-500 hover:bg-blue-400 text-white font-semibold px-8 py-4 text-lg w-full sm:w-auto"
         >
-          Saiba mais
+          Ver as dicas
           <ChevronDown className="ml-2 h-5 w-5" />
         </Button>
       </div>

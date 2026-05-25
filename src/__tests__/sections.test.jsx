@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, fireEvent } from '@testing-library/react'
 import { describe, it, expect } from 'vitest'
 import Hero from '../components/sections/Hero'
 import Problema from '../components/sections/Problema'
@@ -15,17 +15,17 @@ describe('Hero', () => {
 
   it('renders main title', () => {
     render(<Hero />)
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Tecnologia e Saúde Ambiental')
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Conectado com Segurança')
   })
 
   it('renders subtitle', () => {
     render(<Hero />)
-    expect(screen.getByText('Informação que transforma comunidades')).toBeInTheDocument()
+    expect(screen.getByText('Aprenda a se proteger na internet com dicas simples e práticas')).toBeInTheDocument()
   })
 
   it('renders CTA button', () => {
     render(<Hero />)
-    expect(screen.getByRole('button', { name: /saiba mais/i })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /ver as dicas/i })).toBeInTheDocument()
   })
 })
 
