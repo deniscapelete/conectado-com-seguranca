@@ -3,7 +3,7 @@ import { describe, it, expect } from 'vitest'
 import Hero from '../components/sections/Hero'
 import GolpesWhatsApp from '../components/sections/GolpesWhatsApp'
 import FakeNews from '../components/sections/FakeNews'
-import ComoDescartar from '../components/sections/ComoDescartar'
+import ConteudoIA from '../components/sections/ConteudoIA'
 import Legislacao from '../components/sections/Legislacao'
 import SobreProjeto from '../components/sections/SobreProjeto'
 
@@ -72,10 +72,17 @@ describe('FakeNews', () => {
   })
 })
 
-describe('ComoDescartar', () => {
+describe('ConteudoIA', () => {
   it('has correct section id', () => {
-    render(<ComoDescartar />)
-    expect(document.getElementById('descartar')).toBeInTheDocument()
+    render(<ConteudoIA />)
+    expect(document.getElementById('ia')).toBeInTheDocument()
+  })
+
+  it('renders 3 alert categories', () => {
+    render(<ConteudoIA />)
+    expect(screen.getByText('Fotos falsas')).toBeInTheDocument()
+    expect(screen.getByText('Vídeos falsos (deepfake)')).toBeInTheDocument()
+    expect(screen.getByText('Áudios falsos')).toBeInTheDocument()
   })
 })
 
