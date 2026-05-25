@@ -5,17 +5,17 @@ import Navbar from '../components/Navbar'
 describe('Navbar', () => {
   it('renders logo text', () => {
     render(<Navbar />)
-    expect(screen.getByText('Tecnologia e Saúde Ambiental')).toBeInTheDocument()
+    expect(screen.getByText('Conectado com Segurança')).toBeInTheDocument()
   })
 
-  it('renders all 6 navigation links on desktop', () => {
+  it('renders all 6 navigation links', () => {
     render(<Navbar />)
     expect(screen.getAllByText('Início').length).toBeGreaterThan(0)
-    expect(screen.getAllByText('O Problema').length).toBeGreaterThan(0)
-    expect(screen.getAllByText('Riscos à Saúde').length).toBeGreaterThan(0)
-    expect(screen.getAllByText('Como Descartar').length).toBeGreaterThan(0)
-    expect(screen.getAllByText('Legislação').length).toBeGreaterThan(0)
-    expect(screen.getAllByText('Sobre').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('Golpes no WhatsApp').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('Fake News').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('Conteúdo de IA').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('Segurança no Celular').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('Onde Buscar Ajuda').length).toBeGreaterThan(0)
   })
 
   it('mobile menu is hidden by default', () => {

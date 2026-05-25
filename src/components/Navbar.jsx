@@ -1,13 +1,13 @@
 import { useState } from 'react'
-import { Menu, X, Leaf } from 'lucide-react'
+import { Menu, X, Shield } from 'lucide-react'
 
 const navLinks = [
   { label: 'Início', id: 'inicio' },
-  { label: 'O Problema', id: 'problema' },
-  { label: 'Riscos à Saúde', id: 'riscos' },
-  { label: 'Como Descartar', id: 'descartar' },
-  { label: 'Legislação', id: 'legislacao' },
-  { label: 'Sobre', id: 'sobre' },
+  { label: 'Golpes no WhatsApp', id: 'golpes' },
+  { label: 'Fake News', id: 'fakenews' },
+  { label: 'Conteúdo de IA', id: 'ia' },
+  { label: 'Segurança no Celular', id: 'celular' },
+  { label: 'Onde Buscar Ajuda', id: 'ajuda' },
 ]
 
 export default function Navbar() {
@@ -19,13 +19,13 @@ export default function Navbar() {
   }
 
   return (
-    <nav aria-label="Navegação principal" className="fixed top-0 z-50 w-full bg-green-900/95 backdrop-blur-sm shadow-lg">
+    <nav aria-label="Navegação principal" className="fixed top-0 z-50 w-full bg-blue-900/95 backdrop-blur-sm shadow-lg">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
           <div className="flex items-center gap-2">
-            <Leaf className="h-6 w-6 text-green-300" />
+            <Shield className="h-6 w-6 text-blue-300" />
             <span className="text-white font-semibold text-sm md:text-base">
-              Tecnologia e Saúde Ambiental
+              Conectado com Segurança
             </span>
           </div>
 
@@ -34,7 +34,7 @@ export default function Navbar() {
               <button
                 key={link.id}
                 onClick={() => scrollTo(link.id)}
-                className="text-green-100 hover:text-green-300 transition-colors text-sm font-medium"
+                className="text-blue-100 hover:text-blue-300 transition-colors text-sm font-medium"
               >
                 {link.label}
               </button>
@@ -53,13 +53,13 @@ export default function Navbar() {
 
       <div
         data-testid="mobile-menu"
-        className={`md:hidden bg-green-900 px-4 pb-4 ${menuOpen ? 'block' : 'hidden'}`}
+        className={`md:hidden bg-blue-900 px-4 pb-4 ${menuOpen ? 'block' : 'hidden'}`}
       >
         {navLinks.map((link) => (
           <button
             key={link.id}
             onClick={() => scrollTo(link.id)}
-            className="block w-full text-left py-2 text-green-100 hover:text-green-300 transition-colors text-sm"
+            className="block w-full text-left py-3 text-blue-100 hover:text-blue-300 transition-colors text-lg"
           >
             {link.label}
           </button>
