@@ -5,7 +5,7 @@ import GolpesWhatsApp from '../components/sections/GolpesWhatsApp'
 import FakeNews from '../components/sections/FakeNews'
 import ConteudoIA from '../components/sections/ConteudoIA'
 import SegurancaCelular from '../components/sections/SegurancaCelular'
-import SobreProjeto from '../components/sections/SobreProjeto'
+import OndeAjuda from '../components/sections/OndeAjuda'
 
 describe('Hero', () => {
   it('has correct section id', () => {
@@ -105,9 +105,26 @@ describe('SegurancaCelular', () => {
   })
 })
 
-describe('SobreProjeto', () => {
+describe('OndeAjuda', () => {
   it('has correct section id', () => {
-    render(<SobreProjeto />)
-    expect(document.getElementById('sobre')).toBeInTheDocument()
+    render(<OndeAjuda />)
+    expect(document.getElementById('ajuda')).toBeInTheDocument()
+  })
+
+  it('renders SaferNet card', () => {
+    render(<OndeAjuda />)
+    expect(screen.getByText('SaferNet Brasil')).toBeInTheDocument()
+    expect(screen.getByText(/0800 061 8031/)).toBeInTheDocument()
+  })
+
+  it('renders emergency contacts', () => {
+    render(<OndeAjuda />)
+    expect(screen.getByText(/151/)).toBeInTheDocument()
+    expect(screen.getByText(/145/)).toBeInTheDocument()
+  })
+
+  it('renders footer copyright', () => {
+    render(<OndeAjuda />)
+    expect(screen.getByText(/Conectado com Segurança/)).toBeInTheDocument()
   })
 })
