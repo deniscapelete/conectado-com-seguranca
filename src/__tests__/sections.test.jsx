@@ -2,7 +2,7 @@ import { render, screen, fireEvent } from '@testing-library/react'
 import { describe, it, expect } from 'vitest'
 import Hero from '../components/sections/Hero'
 import GolpesWhatsApp from '../components/sections/GolpesWhatsApp'
-import RiscosSaude from '../components/sections/RiscosSaude'
+import FakeNews from '../components/sections/FakeNews'
 import ComoDescartar from '../components/sections/ComoDescartar'
 import Legislacao from '../components/sections/Legislacao'
 import SobreProjeto from '../components/sections/SobreProjeto'
@@ -51,10 +51,24 @@ describe('GolpesWhatsApp', () => {
   })
 })
 
-describe('RiscosSaude', () => {
+describe('FakeNews', () => {
   it('has correct section id', () => {
-    render(<RiscosSaude />)
-    expect(document.getElementById('riscos')).toBeInTheDocument()
+    render(<FakeNews />)
+    expect(document.getElementById('fakenews')).toBeInTheDocument()
+  })
+
+  it('renders 3 quiz headlines', () => {
+    render(<FakeNews />)
+    expect(screen.getByText(/beber água quente/i)).toBeInTheDocument()
+    expect(screen.getByText(/pix noturno/i)).toBeInTheDocument()
+    expect(screen.getByText(/nova lei obriga whatsapp/i)).toBeInTheDocument()
+  })
+
+  it('reveals answer when first headline is clicked', () => {
+    render(<FakeNews />)
+    const botoes = screen.getAllByRole('button')
+    fireEvent.click(botoes[0])
+    expect(screen.getByText(/falsa\. a oms nunca disse isso/i)).toBeInTheDocument()
   })
 })
 
